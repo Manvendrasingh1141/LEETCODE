@@ -4,20 +4,17 @@ public:
         return c=='a'||c=='e'||c=='i'||c=='o'||c=='u'; 
     }
     string reverseVowels(string s) {
-        string vowel = "";
-        for(int i=0;i<s.size();i++)
-        if(isVowel(tolower(s[i])))   
-        vowel+=s[i];
-            
-        
-        reverse(vowel.begin(),vowel.end());
-        int k=0;
-        
-        for(int i=0;i<s.size();i++)
-        if(isVowel(tolower(s[i]))) 
-        s[i]=vowel[k++];
-        
-        
+        int i=0,j=s.size()-1;
+        while(i<j){
+            while(i<j && !isVowel(tolower(s[i])))i++;
+            while(i<j && !isVowel(tolower(s[j])))j--;
+
+            if(i<j){
+                swap(s[i],s[j]);
+                i++;
+                j--;
+            }
+        }
         return s;
     }
 };
