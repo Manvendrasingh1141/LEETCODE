@@ -1,15 +1,17 @@
 class Solution {
 public:
-    bool canPlaceFlowers(vector<int>& flowerbed, int n) {
-        for (int i = 0; i < flowerbed.size(); i++) {
-            bool left = i == 0 || flowerbed[i - 1] == 0;
-            bool right = i == flowerbed.size() - 1 || flowerbed[i + 1] == 0;
-            
-            if (left && right && flowerbed[i] == 0) {
-                flowerbed[i] = 1;
-                n--;
+    bool canPlaceFlowers(vector<int>& nums, int n) {
+        if(n==0)return 1;
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]==0){
+                if((i==0 || nums[i-1]==0) &&
+                    (i==nums.size()-1 || nums[i+1]==0)){
+                    nums[i]=1;
+                    n--;
+                }
             }
+            if(n==0)return 1;
         }
-        return n <= 0;        
+        return 0;
     }
 };
