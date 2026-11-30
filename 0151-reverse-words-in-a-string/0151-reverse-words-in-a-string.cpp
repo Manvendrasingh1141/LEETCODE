@@ -1,32 +1,18 @@
 class Solution {
 public:
-    string reverse(string s){
-        int i=0,j=s.size()-1;
-        while(i<=j){
-            swap(s[i],s[j]);
-            i++;
-            j--;
-        }
-        return s;
-    }
     string reverseWords(string s) {
-        string temp="",ans="";
-
-        for(int i=s.size()-1;i>=0;i--){
-            if(s[i]==' '){
-                if(temp=="")continue;
-                ans+=reverse(temp);
-                ans+=" ";
-                temp="";
+        int n=s.size();
+        string ans="";
+        reverse(s.begin(),s.end());
+        for(int i=0;i<n;i++){
+            string word="";
+            while(i<n && s[i]!=' '){
+                word+=s[i];
+                i++;
             }
-
-            else if(s[i]!=' '){
-                temp+=s[i];
-            }
+            reverse(word.begin(),word.end());
+            if(word.size()>0)ans+=" "+word;
         }
-        ans+=reverse(temp);
-        int k = ans.size()-1;
-        if(ans[k]==' ')ans.pop_back();
-        return ans;
+        return ans.substr(1);
     }
 };
