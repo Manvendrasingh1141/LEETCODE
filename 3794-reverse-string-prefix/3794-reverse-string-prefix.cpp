@@ -1,10 +1,12 @@
 class Solution {
 public:
     string reversePrefix(string s, int k) {
-        string res="",temp="";
-        temp=s.substr(0,k);
-        res=s.substr(k,s.size());
-        reverse(temp.begin(),temp.end());
-        return temp+res;
+        int start=0,end=k-1;
+        while(start<=end){
+            swap(s[start],s[end]);
+            start++;
+            end--;
+        }
+        return s;
     }
 };
